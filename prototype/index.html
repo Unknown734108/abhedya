@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>ABHEDYA Prototype — Silence Is The Alarm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070B14; --bg2:#0D1526; --card:#111A2E; --card2:#16223C; --line:#233356;
+  --text:#EEF3FF; --muted:#9AA8C3; --cyan:#00E5FF; --violet:#7C6CFF; --green:#00E68C; --amber:#FFB020; --red:#FF3B5C;
+  --radius:20px;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#F0F3F9; --bg2:#E6EBF5; --card:#FFFFFF; --card2:#EEF2FB; --line:#D6DEEE; --text:#0B1426; --muted:#5A6B8A; }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.6}
+h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.05;margin:0}
+a{color:var(--cyan)}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* HERO */
+.hero{padding:28px 0 10px;background:radial-gradient(900px 500px at 20% -10%,rgba(0,229,255,.22),transparent 60%),radial-gradient(800px 500px at 90% 0%,rgba(124,108,255,.28),transparent 60%),var(--bg)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(0,230,140,.15);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center;margin-top:22px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(44px,8vw,84px);letter-spacing:-.04em}
+.hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--muted);margin:14px 0 18px;max-width:620px}
+.lead b{color:var(--text)}
+.hero-img{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#000}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
+.caption{font-size:12.5px;color:var(--muted);padding:10px 12px;background:var(--card);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat strong{font-family:Sora;font-size:22px;display:block}
+.stat span{font-size:13px;color:var(--muted)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{border-radius:999px;padding:12px 18px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px}
+.btn.primary{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#04101E;border:none}
+.btn.primary{color:white}
+/* LAB */
+.section{padding:34px 0}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+.section h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;margin:8px 0 8px}
+.sub{color:var(--muted);max-width:720px}
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:28px;overflow:hidden;margin-top:18px}
+.lab-head{padding:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--card)}
+.badge{padding:8px 12px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.06em}
+.badge.normal{background:rgba(0,230,140,.16);color:var(--green);border:1px solid rgba(0,230,140,.4)}
+.badge.uncertain{background:rgba(255,176,32,.16);color:var(--amber);border:1px solid rgba(255,176,32,.5)}
+.badge.distress{background:rgba(255,59,92,.18);color:var(--red);border:1px solid rgba(255,59,92,.5)}
+.badge.covert{background:rgba(124,108,255,.18);color:#B8B0FF;border:1px solid rgba(124,108,255,.5)}
+.arena{position:relative;padding:22px;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px;align-items:stretch;min-height:340px;background:radial-gradient(600px 300px at 50% 50%,rgba(0,229,255,.08),transparent 70%)}
+@media(max-width:800px){.arena{grid-template-columns:1fr}}
+.node{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;position:relative;transition:.3s}
+.node.active{border-color:var(--green)}
+.node.alert{border-color:var(--red);box-shadow:0 0 0 4px rgba(255,59,92,.15)}
+.node.destroyed{opacity:.45;filter:grayscale(1);border-style:dashed}
+.node h4{margin:0 0 4px;font-family:Sora}
+.node p{margin:0;color:var(--muted);font-size:13.5px}
+.node .nstatus{margin-top:10px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700}
+.token-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.token{width:118px;height:118px;border-radius:50%;background:#0A0F1E;border:3px solid var(--cyan);display:grid;place-items:center;color:white;font-family:Sora;font-weight:800;font-size:11px;line-height:1.25;letter-spacing:.04em;padding:12px;text-align:center;position:relative;transition:.4s;box-shadow:0 0 40px rgba(0,229,255,.35)}
+.token::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:2px solid rgba(0,229,255,.35);animation:ring 2s infinite}
+@keyframes ring{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.token.fallen{transform:rotate(72deg) translateY(18px);border-color:var(--amber);box-shadow:0 0 40px rgba(255,176,32,.4)}
+.token.jammed{border-color:#666;box-shadow:none;filter:grayscale(1)}
+.token.jammed::after{display:none}
+.steelbox{border:2px dashed #8A96B0;padding:10px 14px;border-radius:10px;margin-top:10px;font-size:13px;display:none;background:rgba(0,0,0,.2)}
+.steelbox.show{display:block}
+.hb{font-family:"JetBrains Mono",monospace;margin-top:14px;font-size:13px}
+.hbbar{height:8px;background:var(--card2);border-radius:999px;overflow:hidden;margin-top:8px;width:100%}
+.hbbar i{display:block;height:100%;width:100%;background:var(--green);transition:width .5s,background .3s}
+.controls{padding:16px;border-top:1px solid var(--line)}
+.controls p{margin:0 0 10px;font-weight:700;font-family:Sora}
+.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:700px){.scen{grid-template-columns:1fr 1fr}}
+.scen button{border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:12px 10px;text-align:left;font-weight:600;line-height:1.3}
+.scen button small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+.scen button.sel{border-color:var(--cyan);background:var(--card2);box-shadow:inset 0 0 0 1px var(--cyan)}
+.lab-bottom{display:grid;grid-template-columns:1.2fr .8fr;gap:0;border-top:1px solid var(--line)}
+@media(max-width:800px){.lab-bottom{grid-template-columns:1fr}}
+.log{padding:16px;background:#050A14;color:#D6E6FF;min-height:220px}
+@media(prefers-color-scheme:light){.log{background:#0B1426}}
+.log h4{color:white;margin:0 0 10px;font-family:Sora}
+.log ul{list-style:none;padding:0;margin:0;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.9}
+.log li b{color:var(--cyan)}
+.vault{padding:16px;background:var(--card)}
+.vault h4{margin:0 0 10px;font-family:Sora}
+.copy{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.copy div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:12px;font-weight:700}
+.copy div.saved{border-color:var(--green);color:var(--green)}
+/* CARDS */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:800px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--muted);margin:0}
+.num{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:white;display:grid;place-items:center;font-weight:800;font-family:Sora;margin-bottom:12px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:700px){.compare{grid-template-columns:1fr}}
+.compare .old{border-color:rgba(255,59,92,.4)} .compare .new{border-color:rgba(0,230,140,.45)}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--muted)} .card li{margin:6px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tabs button{border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 16px;font-weight:700}
+.tabs button.sel{background:var(--text);color:var(--bg)}
+.loc-panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px} th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left} th{font-family:Sora}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:800px){.timeline{grid-template-columns:1fr}}
+.step{border-top:4px solid var(--cyan);background:var(--card);border-radius:0 0 18px 18px;padding:18px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.step:nth-child(2){border-top-color:var(--amber)} .step:nth-child(3){border-top-color:var(--violet)}
+.demo{background:linear-gradient(135deg,#0E1A33,#1A1440);color:white;border-radius:24px;padding:22px;margin-top:16px;border:1px solid #2A3F6B}
+.demo ol{line-height:1.9;color:#CBD8FF}
+.notice{background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.45);border-radius:16px;padding:16px;margin-top:16px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:13.5px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+  <div class="topbar">
+    <div class="pill"><span class="dot"></span> LIVE PROTOTYPE • INTERACTIVE</div>
+    <div class="pill">No Phone • No Internet • No Button Needed</div>
+  </div>
+
+  <div class="hero-grid">
+    <div>
+      <p class="kicker">Abhedya — The Unbreakable</p>
+      <h1>Silence is<br><span>the alarm.</span></h1>
+      <p class="lead">Every safety app waits for her to press SOS. <b>ABHEDYA flips it.</b> She continuously proves she's safe with a tiny heartbeat. If that proof stops — fall, freeze, token taken, signal jammed — <b>the silence itself triggers help.</b> Destroying it makes it louder, not quieter.</p>
+      <div class="btnrow">
+        <a class="btn primary" href="#lab">▶ Try the Live Demo</a>
+        <a class="btn" href="#build">Build it for ₹3,200 ↓</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>3 sec</strong><span>Heartbeat interval</span></div>
+        <div class="stat"><strong>0</strong><span>Buttons to press in danger</span></div>
+        <div class="stat"><strong>3×</strong><span>Proof copies — can't delete one</span></div>
+        <div class="stat"><strong>₹3.2k</strong><span>Student prototype cost</span></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="assets/devices.webp" alt="ABHEDYA token pendant with cyan ring and plug-in mesh node with violet ring"/>
+      <div class="caption"><span><b>Left:</b> Token — she carries it</span><span><b>Right:</b> Node — the room listens</span></div>
+    </div>
+  </div>
+</div>
+</header>
+
+<main class="wrap">
+
+<!-- LAB -->
+<section class="section" id="lab">
+  <p class="kicker">Interactive Prototype Lab</p>
+  <h2>Don't read it. Break it.</h2>
+  <p class="sub">This is exactly how the real hardware will behave. Tap a scenario below — try to defeat the system. Watch what the 3 nodes do. The log on the bottom is what the ESP32 nodes would actually print.</p>
+
+  <div class="lab" id="labBox">
+    <div class="lab-head">
+      <div><strong style="font-family:Sora">ABHEDYA Mesh — Room + Corridor Demo</strong><div style="color:var(--muted);font-size:13px">Token T-01 • 3 listening nodes • BLE Mesh • Offline</div></div>
+      <div class="badge normal" id="stateBadge">● NORMAL — SHE IS SAFE</div>
+    </div>
+
+    <div class="arena">
+      <div class="node active" id="node1"><h4>🏠 Node 1 — Hostel Room</h4><p>ESP32-S3 + mmWave radar<br>Listens for heartbeat + fall</p><div class="nstatus" style="color:var(--green)">● LISTENING — heartbeat OK</div></div>
+
+      <div class="token-wrap">
+        <div class="token" id="tokenEl">ABHEDYA<br>TOKEN</div>
+        <div class="steelbox" id="steelBox">🔒 INSIDE STEEL BOX — SIGNAL BLOCKED</div>
+        <div class="hb"><span id="hbText">♥ Heartbeat: LIVE — every 3s</span><div class="hbbar"><i id="hbBar"></i></div></div>
+        <p style="color:var(--muted);font-size:13px;margin:10px 0 0" id="tokenDesc">Moving normally • In pocket / pendant</p>
+        <p style="font-size:13px;margin:6px 0 0;display:none" id="phoneStatus">📱 Phone: Present (optional relay only)</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="node active" id="node2"><h4>👩‍🤝‍👩 Node 2 — Friend's Room</h4><p>Second ESP32, next room<br>Silent receiver</p><div class="nstatus" style="color:var(--green)">● LISTENING</div></div>
+        <div class="node active" id="node3"><h4>🛎️ Node 3 — Warden / Corridor</h4><p>Buzzer + light + mesh relay<br>Acts locally in seconds</p><div class="nstatus" style="color:var(--green)">● LISTENING</div></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <p>Choose a scenario — try to break ABHEDYA:</p>
+      <div class="scen" id="scenBtns">
+        <button data-s="normal" class="sel">🟢 Normal Day<small>Walking, studying, moving</small></button>
+        <button data-s="fall">🟠 Fall + No Movement<small>She falls, lies still 10 sec</small></button>
+        <button data-s="jam">⬛ Token in Steel Box<small>Attacker jams / hides token</small></button>
+        <button data-s="destroy">💥 Destroy a Node<small>Attacker smashes Node 1</small></button>
+        <button data-s="covert">🤫 Silent Double-Tap<small>Covert help — no sound in room</small></button>
+        <button data-s="phone">📵 Phone Taken Away<small>No phone, no internet at all</small></button>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="resetBtn" style="min-height:44px">↺ Reset System</button><span style="align-self:center;color:var(--muted);font-size:13px">Demo speed: 10-second real timer compressed to ~3 seconds</span></div>
+    </div>
+
+    <div class="lab-bottom">
+      <div class="log"><h4>System Log — what nodes actually see</h4><ul id="logList"></ul></div>
+      <div class="vault"><h4>🔐 Proof Vault — Tamper-proof log</h4><p style="color:var(--muted);font-size:13.5px;margin:0 0 12px">Every event is saved in 3 places at once. Delete one, two survive. No audio. No video. Only time + sensor facts she owns.</p><div class="copy"><div id="copy1">Copy 1<br>Token</div><div id="copy2">Copy 2<br>Node 2</div><div id="copy3">Copy 3<br>Node 3</div></div><p id="vaultText" style="font-size:13px;color:var(--muted);margin-top:12px">Waiting for event…</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLE -->
+<section class="section">
+  <p class="kicker">The Invention</p><h2>Old safety asks her to act.<br>ABHEDYA asks her to just live.</h2>
+  <div class="compare">
+    <div class="card old"><h3>❌ Every SOS app today</h3><ul><li>Danger happens → she must press / shout / unlock phone</li><li>If she freezes, faints, or phone is taken — <b>nothing happens</b></li><li>Destroy the phone = destroy the safety</li><li>One device, one point of failure</li></ul></div>
+    <div class="card new"><h3>✅ ABHEDYA</h3><ul><li>Normal life → token keeps proving “I’m okay”</li><li>Proof stops for ANY reason — <b>system acts on its own</b></li><li>Destroy a node = other nodes alert <i>faster</i></li><li>Distributed mesh — no single point to kill</li></ul></div>
+  </div>
+
+  <div class="grid3">
+    <div class="card"><div class="num">1</div><h3>The Token</h3><p>Coin-size, no screen, no visible button. In pocket, bag or as pendant. Sends an encrypted BLE heartbeat every 3 seconds + motion pattern. Battery: weeks, not hours.</p></div>
+    <div class="card"><div class="num">2</div><h3>The Nodes</h3><p>Cheap ESP32 nodes — hostel, friend’s room, bus, campus, or a friend’s phone. They don’t track location or record anything. They only ask: <i>is the heartbeat normal?</i></p></div>
+    <div class="card"><div class="num">3</div><h3>The Mesh</h3><p>Nodes talk to each other without internet. One triggers → all trigger. Lights on, local buzzer, silent alert to nearest trusted people within 50–100 m in seconds.</p></div>
+  </div>
+</section>
+
+<!-- EVERYWHERE -->
+<section class="section">
+  <p class="kicker">Not Room-Only</p><h2>Wherever she goes, the field follows.</h2>
+  <p class="sub">You asked the right question — danger isn’t only in a room. ABHEDYA isn’t a room device. The token moves with her; nodes are wherever trusted people already are.</p>
+  <div class="tabs" id="locTabs">
+    <button data-l="hostel" class="sel">🏠 Hostel / PG / Home</button>
+    <button data-l="bus">🚌 Auto / Bus / Cab</button>
+    <button data-l="campus">🎓 Campus / Workplace</button>
+    <button data-l="street">🌙 Street / Last-Mile</button>
+  </div>
+  <div class="loc-panel" id="locPanel"></div>
+
+  <div class="timeline">
+    <div class="step"><h3>Before</h3><p style="color:var(--muted)">Token learns her normal rhythm over 2–3 days — walk, sleep, study stillness. Nodes map the space. She does nothing extra. No daily charging ritual, no app to open.</p></div>
+    <div class="step"><h3>During — first 10 seconds</h3><p style="color:var(--muted)">State goes Normal → Uncertain → Distress. Uncertain = silent check (soft light pulse only she knows). Distress = lights on, witness effect, mesh alert to nearest 5 nodes. Attacker loses anonymity.</p></div>
+    <div class="step"><h3>After</h3><p style="color:var(--muted)">She holds a minimal, tamper-evident log — “21:42 fall, no movement 12s, Node 2 alerted” — saved in 3 places. She chooses if/when to share it for a complaint. No cloud copy by default.</p></div>
+  </div>
+</section>
+
+<!-- BUILD -->
+<section class="section" id="build">
+  <p class="kicker">Student Prototype — ₹2,000 to ₹4,000</p><h2>Build the proof, not the fantasy.</h2>
+  <p class="sub">One token + 3 nodes proves the entire principle. This is what you actually buy and wire in the lab. Prices are indicative Indian online prices — verify before buying, nothing is ordered from this page.</p>
+  <div class="grid2">
+    <div class="card"><h3>Parts list</h3>
+      <table><tr><th>Part</th><th>Use</th><th>~₹</th></tr>
+      <tr><td>ESP32-S3 × 3</td><td>Nodes (brain + BLE mesh)</td><td>1,350</td></tr>
+      <tr><td>Small ESP32 / BLE board ×1</td><td>Token</td><td>450</td></tr>
+      <tr><td>LD2410C mmWave</td><td>Presence / fall, no camera</td><td>550</td></tr>
+      <tr><td>MPU6050 IMU</td><td>Motion / stillness in token</td><td>250</td></tr>
+      <tr><td>Buzzer, LEDs, battery, wires</td><td>Alert + backup power</td><td>400</td></tr>
+      <tr><td>Enclosure (lab / 3D print)</td><td>Token + node cases</td><td>200</td></tr>
+      <tr><td colspan="2"><b>Total</b></td><td><b>~3,200</b></td></tr></table>
+    </div>
+    <div class="card"><h3>What this prototype proves — and doesn’t</h3>
+      <p><b style="color:var(--green)">✓ Proves live:</b></p><ul><li>Heartbeat loss = automatic alert, no press</li><li>Jamming / steel box triggers faster, not weaker</li><li>Destroying 1 node doesn’t stop the other 2</li><li>Works fully offline, phone removed</li></ul>
+      <p style="margin-top:14px"><b style="color:var(--amber)">Honest limits:</b></p><ul><li>Needs a node / trusted phone nearby — empty street with zero nodes is weaker</li><li>Sitting perfectly still for a film can look like stillness — needs tuning + silent check first</li><li>It summons nearby people; it can’t force them to respond</li></ul>
+    </div>
+  </div>
+
+  <div class="demo">
+    <h3 style="font-size:22px">🎤 Your 60-second teacher demo script</h3>
+    <ol>
+      <li><b>Give the token to your teacher.</b> He walks — all nodes green. “Sir, I pressed nothing.”</li>
+      <li><b>He lies still on the floor 10 seconds.</b> Nodes go amber → red, next-room buzzer fires. No button was pressed.</li>
+      <li><b>He tries to beat it:</b> put the token in a steel tiffin box. Alert fires <i>even faster</i> — silence is the trigger.</li>
+      <li><b>He unplugs / covers Node 1.</b> Nodes 2 & 3 still alert, proof still saved in 2 copies.</li>
+      <li><b>Close with one line:</b> “Every safety device can be silenced by silencing her. ABHEDYA cannot — silencing it <i>is</i> the alarm.”</li>
+    </ol>
+  </div>
+
+  <div class="notice"><strong>Perfect or nothing — honestly:</strong> No student prototype is “perfect” in the real world on day one, and claiming it detects assault would be false. ABHEDYA’s <i>principle</i> is the strong part — it only answers one provable question, “is she still proving she’s safe? Yes or no” — instead of guessing human intent. That’s why it can be demonstrated, tested, and trusted.</div>
+</section>
+
+</main>
+<footer class="wrap">ABHEDYA — Interactive concept prototype for demonstration & discussion. Hardware build requires lab supervision and consent-based testing only with volunteers acting scenarios. No real emergency service is connected in this demo.</footer>
+
+<script>
+var timers=[]; function clearTimers(){timers.forEach(clearTimeout); timers=[]}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+var logList=document.getElementById('logList');
+function timeStr(){var d=new Date();return d.toTimeString().slice(0,8)}
+function log(msg,bold){var li=document.createElement('li'); li.innerHTML='<b>'+timeStr()+'</b>  '+msg; if(bold) li.style.color='#FFD166'; logList.appendChild(li); logList.scrollTop=9999; while(logList.children.length>14) logList.removeChild(logList.firstChild)}
+function setBadge(state,label){var b=document.getElementById('stateBadge'); b.className='badge '+state; b.textContent=label}
+function setNodes(mode){
+  [1,2,3].forEach(function(i){var n=document.getElementById('node'+i); n.classList.remove('alert','destroyed','active');
+    var s=n.querySelector('.nstatus');
+    if(mode==='normal'){n.classList.add('active'); s.textContent='● LISTENING — heartbeat OK'; s.style.color='var(--green)'}
+    if(mode==='uncertain'){n.classList.add('active'); s.textContent='◐ UNCERTAIN — watching closely'; s.style.color='var(--amber)'}
+    if(mode==='distress'){ if(!(i===1 && window._destroyed)){n.classList.add('alert'); s.textContent='⬢ ALERT SENT — mesh triggered'; s.style.color='var(--red)'} }
+    if(mode==='covert'){ if(i===1){s.textContent='● SILENT — no sound in this room'; s.style.color='#B8B0FF'} else {n.classList.add('alert'); s.textContent='⬢ SILENT ALERT RECEIVED — buzzing'; s.style.color='var(--violet)'} }
+  });
+  if(window._destroyed){var n1=document.getElementById('node1'); n1.classList.add('destroyed'); n1.querySelector('.nstatus').textContent='✕ DESTROYED — offline'; n1.querySelector('.nstatus').style.color='#888'}
+}
+function setVault(saved,txt){[1,2,3].forEach(function(i){document.getElementById('copy'+i).classList.toggle('saved',!!saved)}); document.getElementById('vaultText').textContent=txt}
+function resetLab(silent){
+  clearTimers(); window._destroyed=false;
+  document.getElementById('tokenEl').className='token';
+  document.getElementById('steelBox').classList.remove('show');
+  document.getElementById('hbText').textContent='♥ Heartbeat: LIVE — every 3s';
+  document.getElementById('hbBar').style.width='100%'; document.getElementById('hbBar').style.background='var(--green)';
+  document.getElementById('tokenDesc').textContent='Moving normally • In pocket / pendant';
+  setBadge('normal','● NORMAL — SHE IS SAFE'); setNodes('normal'); setVault(false,'Waiting for event…');
+  if(!silent){logList.innerHTML=''; log('System reset. All 3 nodes listening.'); log('Token T-01 heartbeat received — motion normal.')}
+}
+function runScenario(s){
+  document.querySelectorAll('#scenBtns button').forEach(function(b){b.classList.toggle('sel',b.dataset.s===s)});
+  resetLab(true); logList.innerHTML='';
+  if(s==='normal'){ log('Scenario: NORMAL DAY'); log('Token heartbeat every 3s — walking pattern detected.'); later(function(){log('Node 1/2/3: baseline normal. No action needed.')},900); }
+  if(s==='fall'){
+    log('Scenario: FALL + NO MOVEMENT',true);
+    later(function(){document.getElementById('tokenEl').classList.add('fallen'); document.getElementById('tokenDesc').textContent='Sudden fall detected — then complete stillness'; log('⚠ IMU: sharp impact, then 0 movement.',true)},600);
+    later(function(){setBadge('uncertain','◐ UNCERTAIN — CHECKING (10s)'); setNodes('uncertain'); document.getElementById('hbBar').style.background='var(--amber)'; log('State → UNCERTAIN. Silent check: soft light pulse only she knows.')},1500);
+    later(function(){setBadge('distress','⬢ DISTRESS — HELP TRIGGERED'); setNodes('distress'); document.getElementById('hbBar').style.background='var(--red)'; log('Stillness > threshold. State → DISTRESS.',true); log('⬢ Mesh alert → Friend + Warden nodes. Lights ON.'); setVault(true,'Event saved: FALL + stillness — 3 copies locked.')},3400);
+  }
+  if(s==='jam'){
+    log('Scenario: TOKEN IN STEEL BOX (JAMMED)',true);
+    later(function(){document.getElementById('tokenEl').classList.add('jammed'); document.getElementById('steelBox').classList.add('show'); document.getElementById('hbText').textContent='♥ Heartbeat: LOST — no signal'; document.getElementById('hbBar').style.width='4%'; document.getElementById('hbBar').style.background='var(--red)'; document.getElementById('tokenDesc').textContent='Signal blocked — token cannot prove safety'; log('✕ Heartbeat missed ×2 — signal suddenly lost.',true)},700);
+    later(function(){setBadge('distress','⬢ DISTRESS — HEARTBEAT LOST'); setNodes('distress'); log('Silence = alarm. No waiting for a press that will never come.'); log('⬢ All nodes alert — jamming made it FASTER, not weaker.'); setVault(true,'Event saved: HEARTBEAT LOST (possible jamming) — 3 copies.')},2100);
+  }
+  if(s==='destroy'){
+    log('Scenario: ATTACKER DESTROYS NODE 1',true);
+    later(function(){window._destroyed=true; setNodes('normal'); log('💥 Node 1 destroyed / powered off.',true)},700);
+    later(function(){log('Node 2 detects Node 1 missing from mesh — tamper event.')},1500);
+    later(function(){setBadge('distress','⬢ TAMPER — OTHER NODES ALERT'); setNodes('distress'); log('⬢ Nodes 2 & 3 trigger anyway. Destroying one made the rest act.'); setVault(true,'Tamper event saved — Copies 2 & 3 survive (Copy 1 lost).')},2600);
+  }
+  if(s==='covert'){
+    log('Scenario: SILENT DOUBLE-TAP (COVERT)',true);
+    later(function(){log('Token: double-tap pattern detected — covert code.')},600);
+    later(function(){setBadge('covert','🤫 COVERT — SILENT HELP SENT'); setNodes('covert'); log('Room node: stays silent & dark — attacker sees nothing.'); log('⬢ Friend node (next room): buzzing silently.'); setVault(true,'Covert event saved silently — 3 copies.')},1600);
+  }
+  if(s==='phone'){
+    log('Scenario: PHONE TAKEN AWAY',true);
+    later(function(){log('📵 Phone removed / switched off. Internet: NONE.')},600);
+    later(function(){log('Token heartbeat continues via BLE — phone was never the brain.')},1400);
+    later(function(){document.getElementById('tokenEl').classList.add('fallen'); log('Fall + stillness detected — same as before, without phone.',true)},2200);
+    later(function(){setBadge('distress','⬢ DISTRESS — WORKED WITHOUT PHONE'); setNodes('distress'); log('⬢ Mesh alert fired locally. Phone / internet not required.'); setVault(true,'Event saved offline — 3 copies.')},3600);
+  }
+}
+document.getElementById('scenBtns').addEventListener('click',function(e){var b=e.target.closest('button'); if(b) runScenario(b.dataset.s)});
+document.getElementById('resetBtn').addEventListener('click',function(){document.querySelectorAll('#scenBtns button').forEach(function(b){b.classList.toggle('sel',b.dataset.s==='normal')}); resetLab(false)});
+
+// Locations
+var locData={
+  hostel:{title:'Hostel / PG / Home — the base field',desc:'Nodes plug in like chargers. Token at bedside learns sleep stillness vs. danger stillness (fall is sudden + impact first). Forced door + presence at 2 AM + no normal movement = Uncertain → Distress. Roommate movement is learned as a second normal pattern, not an alarm.',points:'Nodes: her room + friend’s room + warden • Threats covered: fall & fainting alone, forced entry, hidden presence'},
+  bus:{title:'Auto / Bus / Cab — portable node',desc:'One node clips in the vehicle (driver / fleet partner) or her friend’s phone acts as the node. Sudden stop + door-lock + stillness, or heartbeat loss in a moving vehicle, triggers the node + nearest phones. No GPS needed for the core sensing.',points:'Nodes: vehicle node + co-passenger phones • Threats covered: route-stop anomaly, fall, token taken'},
+  campus:{title:'Campus / Workplace — building mesh',desc:'Nodes in labs, library, corridors and a friend’s phone create overlapping coverage. Late-shift empty floor: presence where there should be none + heartbeat change is what matters — not cameras in corridors.',points:'Nodes: lab + corridor + friend’s phone • Threats covered: isolated-area fall, following into empty zone, no check-in'},
+  street:{title:'Street / Last-Mile — honest weakest zone',desc:'No fixed nodes here, so ABHEDYA relies on a friend’s phone as a mobile node and the token’s own stillness / impact logic. It is weaker on an empty street — and the prototype says so openly. The fix long-term is more phones/nodes in the mesh, not a louder claim.',points:'Nodes: friend’s phone (mobile) • Threats covered: fall + immobility, heartbeat loss — with reduced range'}
+};
+function showLoc(k){document.querySelectorAll('#locTabs button').forEach(function(b){b.classList.toggle('sel',b.dataset.l===k)}); var d=locData[k]; document.getElementById('locPanel').innerHTML='<h3 style="font-family:Sora;font-size:20px;margin:0 0 8px">'+d.title+'</h3><p style="color:var(--muted);margin:0">'+d.desc+'</p><p style="margin:12px 0 0;font-weight:600;font-size:14px">'+d.points+'</p>'}
+document.getElementById('locTabs').addEventListener('click',function(e){var b=e.target.closest('button'); if(b) showLoc(b.dataset.l)});
+showLoc('hostel'); resetLab(false);
+// heartbeat ticker
+setInterval(function(){var bar=document.getElementById('hbBar'); if(bar.style.width==='35%') bar.style.width='100%'; },1800);
+</script>
+</body>
+</html>
