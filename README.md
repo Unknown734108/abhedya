@@ -44,4 +44,3 @@ a phone.
 ---
 
 Built by Himanshu Raj, Sandip University, Sijoul (Madhubani, Bihar).
-Submitted to CodeWarriors India 2026 and BUILDFEST 2026 (Domain 07: Social Impact Tech).
